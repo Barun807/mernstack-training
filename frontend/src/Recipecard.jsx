@@ -1,5 +1,3 @@
-import React from 'react'
-
 const Recipecard = ({recipes}) => {
 
   return (
@@ -14,7 +12,7 @@ const Recipecard = ({recipes}) => {
         <h3 className="card-title">{recipes.name}</h3>
 
         <p className="card-rating">
-          ⭐ {recipes.rating?.rate} ({recipes.rating?.count} reviews)
+          ⭐ {recipes.rating} ({recipes.reviewCount} reviews)
         </p>
 
       

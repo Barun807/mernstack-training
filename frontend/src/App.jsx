@@ -7,7 +7,11 @@ import User from "./User"
 import Login from "./Login"
 import Register from "./Register"
 import DbProduct from "./DbProduct"
-
+import AdminLayout from "./AdminComponent/AdminLayout"
+import UserManagement from "./AdminComponent/UserManagement"
+import ProductManagement from "./AdminComponent/ProductManagement"
+import AddProduct from "./AdminComponent/AddProduct"
+import UpdateUser from "./UpdateUser"
 
 const App = () => {
   return (
@@ -26,6 +30,17 @@ const App = () => {
           <Route path="Register" element={<Register/>}/>
 
 
+
+          </Route>
+        
+            <Route path='/admin' element ={ <AdminLayout/>}>
+            <Route index element= {<UserManagement/>}/>
+            <Route path='users' element= {<UserManagement/>}/>
+            <Route path='register' element ={<Register/>}/>
+             <Route path="products" element={<ProductManagement />} />
+             <Route path="addproduct" element={<AddProduct />} />
+             <Route path='Update/:id' element ={<UpdateUser/>}/>
+
           </Route>
         </Routes>
       </BrowserRouter>
@@ -33,4 +48,4 @@ const App = () => {
   )
 }
 
-export default App
+export default App;

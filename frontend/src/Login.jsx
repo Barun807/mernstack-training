@@ -3,6 +3,9 @@ const Login = () => {
   return (
     <div className="flex justify-center items-center h-screen w-full">
       <form className='flex flex-col gap-4 shadow-2xl bg-amber-50 p-10'>
+      <label>Name</label>
+      <input type="text" placeholder="enter your name" className="p-4 border-2"/>
+
       <label>Email</label>
       <input type="text" placeholder="enter your email" className="p-4 border-2"/>
       <label>password</label>

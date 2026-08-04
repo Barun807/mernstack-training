@@ -6,17 +6,11 @@ import Description from "./Description"
 const Post = () => {
     const [data, setData]=useState([])
 
-    const fetchdata =async()=>{
-        try{
-            const res= await axios.get("https://dummyjson.com/posts")
-            setData(res.data.posts)
-
-        }catch(error){
-            console.log(error);
-        }
-    }
     useEffect(()=>{
-        fetchdata()
+        axios
+          .get("https://dummyjson.com/posts")
+          .then((res)=> setData(res.data.posts))
+          .catch((error)=> console.log(error));
     },[])
 
   return ( 

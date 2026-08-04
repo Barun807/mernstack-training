@@ -1,19 +1,29 @@
 import { Link } from "react-router";
 import { useForm } from "react-hook-form";
 import { zodResolver } from '@hookform/resolvers/zod';
-import { regex, z } from 'zod';
+import { z } from 'zod';
 import axios from 'axios'
 
 const schema = z.object({
- email: z.string().min (3,"email must be more then 3 character").max(30," must be less then 30 character").email("invalid email format"),
+  email: z
+    .string()
+    .min(3, "Email must be at least 3 characters")
+    .max(30, "Email must be at most 30 characters")
+    .email("Invalid email format"),
 
- phone: z.string().length(10,"number must be 10 digits").regex(/^(97 | 98)\d{8}$/,"phone must start with 97 / 98 and must be 10 digit Nepali number"),
- 
- 
- fullName: z.string().min(6,"must be 6 characters").max(12,"must not be more then 12"),
+  phone: z
+    .string()
+    .regex(/^\d{10}$/, "Number must be 10 digits"),
 
- address: z.string().min(2,"address must be 5 characters").max(20,"must be not more then 20 characters")
+  fullName: z
+    .string()
+    .min(3, "Full name must be at least 3 characters")
+    .max(50, "Full name must be at most 50 characters"),
 
+  address: z
+    .string()
+    .min(2, "Address must be at least 2 characters")
+    .max(50, "Address must be at most 50 characters"),
 });
 
 

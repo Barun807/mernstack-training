@@ -5,22 +5,11 @@ import DbProductcard from './DbProductcard'
 const DbProduct = () => {
   const[data,setData]=useState([])
 
-  const fetchdata = async()=>{
-
-    try { 
-        const res= await axios.get("http://localhost:8000/getproduct")
-
-        setData(res.data.data)
-
-        
-    } catch (error) {
-        
-        console.log(error)
-    }
-  }
-
   useEffect(()=>{
-   fetchdata()
+    axios
+      .get("http://localhost:8000/getproduct")
+      .then((res) => setData(res.data.data))
+      .catch((error) => console.log(error));
   },[])
 
   

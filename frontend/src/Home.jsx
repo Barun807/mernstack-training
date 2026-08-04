@@ -1,7 +1,6 @@
 
 import Card from "./Card"
 import Hero from "./Hero"
-import Navbar from "./Navbar"
 import Recipe from "./Recipe"
 import Teststate from "./Teststate"
 
@@ -32,7 +31,6 @@ const products = [{
 
   return (
     <div>
-      <Navbar name={name}/>
       <Hero/>
     {/* <Card/> */}
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">

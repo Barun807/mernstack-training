@@ -1,5 +1,3 @@
-import React from 'react'
-
 const Card = ({ product }) => {
   return (
     <div className="w-50 flex hover:-translate-y-2 transition flex-col gap-2 shadow-2xl border rounded-lg p-2">

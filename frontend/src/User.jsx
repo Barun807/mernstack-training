@@ -6,17 +6,11 @@ import Detail from "./Detail"
 
 const User = () => {
   const [data, setData]= useState([])
-  const fetchdata =async() => {
-    try {
-      const res= await axios.get("https://dummyjson.com/users")
-      setData(res.data.users)
-
-    }catch(error){
-      console.get(error);
-    }
-  }
   useEffect(()=>{
-    fetchdata()
+    axios
+      .get("https://dummyjson.com/users")
+      .then((res)=> setData(res.data.users))
+      .catch((error)=> console.log(error));
   },[])
 
   return (

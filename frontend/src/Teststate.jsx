@@ -5,17 +5,11 @@ import Apicard from "./Apicard";
 const Teststate = () => {
   const [data, setData] = useState([]);
 
-  const fetchdata = async () => {
-    try {
-      const res = await axios.get("https://dummyjson.com/products");
-      setData(res.data.products);
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
   useEffect(() => {
-    fetchdata();
+    axios
+      .get("https://dummyjson.com/products")
+      .then((res) => setData(res.data.products))
+      .catch((error) => console.log(error));
   }, []);
 
   return (
